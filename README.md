@@ -3,11 +3,14 @@
 DigitalTrainer is a Kotlin + Jetpack Compose Android app focused on workouts, nutrition, and reminders, with multi-language support and a demo map screen, submitted as a task for the CodeAlpha Internship.
 
 ## Screenshots
-Add your images under `docs/screenshots/` and update the paths if needed.
 
-![Workout screen](docs/screenshots/workout.png)
-![Nutrition screen (localized)](docs/screenshots/nutrition_localized.png)
-![Map screen](docs/screenshots/map.png)
+| Onboarding - Focus Area | Onboarding - Comparison | Onboarding - Loader |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/onboarding_focus.png" width="220"> | <img src="docs/screenshots/onboarding_compare.png" width="220"> | <img src="docs/screenshots/onboarding_loading.png" width="220"> |
+| **Workout Categories** | **Workout Details** | **Exercise Details** |
+| <img src="docs/screenshots/workout_categories.png" width="220"> | <img src="docs/screenshots/workout_details.png" width="220"> | <img src="docs/screenshots/exercise_details.png" width="220"> |
+| **Nutrition Info** | **Meal Reminders** | **Profile Settings** |
+| <img src="docs/screenshots/nutrition.png" width="220"> | <img src="docs/screenshots/meal_reminders.png" width="220"> | <img src="docs/screenshots/profile.png" width="220"> |
 
 ## Features
 - Onboarding flow: language, gender, goal, focus area, and user info
