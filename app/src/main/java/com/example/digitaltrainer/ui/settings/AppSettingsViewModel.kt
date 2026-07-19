@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.digitaltrainer.domain.model.ThemeMode
 import com.example.digitaltrainer.domain.repository.PreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -19,6 +20,9 @@ class AppSettingsViewModel @Inject constructor(
 
     val appLanguage: StateFlow<String?> = preferencesRepository.appLanguage
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val themeMode: StateFlow<ThemeMode> = preferencesRepository.themeMode
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ThemeMode.System)
 
     fun applyLanguage(languageTag: String?) {
         if (!languageTag.isNullOrBlank()) {
@@ -40,6 +44,12 @@ class AppSettingsViewModel @Inject constructor(
         }
         viewModelScope.launch {
             preferencesRepository.updateAppLanguage(languageTag)
+        }
+    }
+
+    fun updateThemeMode(themeMode: ThemeMode) {
+        viewModelScope.launch {
+            preferencesRepository.updateThemeMode(themeMode)
         }
     }
 }

@@ -19,13 +19,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.digitaltrainer.R
+import androidx.compose.foundation.isSystemInDarkTheme
+import com.example.digitaltrainer.domain.model.ThemeMode
 import com.example.digitaltrainer.ui.util.focusAreaLabelResId
 import com.example.digitaltrainer.ui.util.goalLabelResId
 
@@ -38,14 +39,15 @@ fun ProfileScreen(
     weight: String,
     height: String,
     languageTag: String,
+    themeMode: ThemeMode,
+    onThemeChanged: (ThemeMode) -> Unit,
     onBack: () -> Unit,
     onResetProfile: () -> Unit
 ) {
-    val context = LocalContext.current
-    var isDarkTheme by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        isDarkTheme = readThemePreference(context)
+    val isDarkTheme = when (themeMode) {
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+        ThemeMode.System -> isSystemInDarkTheme()
     }
 
     val backgroundColor = if (isDarkTheme) Color(0xFF0F0F1F) else Color.White
@@ -124,8 +126,8 @@ fun ProfileScreen(
                 Switch(
                     checked = isDarkTheme,
                     onCheckedChange = { enabled ->
-                        isDarkTheme = enabled
-                        writeThemePreference(context, enabled)
+                        val newMode = if (enabled) ThemeMode.Dark else ThemeMode.Light
+                        onThemeChanged(newMode)
                     },
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Color.White,
@@ -285,15 +287,4 @@ private fun ProfileField(
     }
 }
 
-private fun readThemePreference(context: Context): Boolean {
-    val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    return prefs.getBoolean(KEY_DARK_THEME, false)
-}
 
-private fun writeThemePreference(context: Context, isDark: Boolean) {
-    val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    prefs.edit().putBoolean(KEY_DARK_THEME, isDark).apply()
-}
-
-private const val PREFS_NAME = "digital_trainer_prefs"
-private const val KEY_DARK_THEME = "dark_theme_enabled"

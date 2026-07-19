@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.digitaltrainer.domain.model.ThemeMode
 import com.example.digitaltrainer.ui.onboarding.OnboardingState
 import com.example.digitaltrainer.ui.screens.NutritionScreen
 import com.example.digitaltrainer.ui.screens.ProfileScreen
@@ -163,6 +164,7 @@ fun AppNavHost() {
             )
         }
         composable(AppRoute.PROFILE) {
+            val themeMode by settingsViewModel.themeMode.collectAsState()
             ProfileScreen(
                 gender = state.gender,
                 goal = state.goal,
@@ -171,6 +173,8 @@ fun AppNavHost() {
                 weight = state.weight,
                 height = state.height,
                 languageTag = state.language,
+                themeMode = themeMode,
+                onThemeChanged = { settingsViewModel.updateThemeMode(it) },
                 onBack = { navController.popBackStack() },
                 onResetProfile = { navController.popBackStack() }
             )
