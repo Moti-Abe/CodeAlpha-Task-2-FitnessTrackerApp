@@ -10,8 +10,7 @@ DigitalTrainer is a Kotlin + Jetpack Compose Android app focused on workouts, nu
 | **Workout Categories** | **Workout Details** | **Exercise Details** |
 | <img width="220" src="https://github.com/user-attachments/assets/117ccda6-0728-4c1e-b001-6662dc539b69" />| <img src="docs/screenshots/workout_categories.png" width="220">| <img src="docs/screenshots/exercise_details.png" width="220"> |
 | **Nutrition Info** | **Language Selections** | **Profile Settings** |
-| <img src="docs/screenshots/nutrition.png" width="220"> |<img width="220"  src="https://github.com/user-attachments/assets/84fff841-dadf-4761-b2b6-fec7674fde1c" />
- | <img src="docs/screenshots/profile.png" width="220"> |
+| <img src="docs/screenshots/nutrition.png" width="220"> |<img width="220" src="https://github.com/user-attachments/assets/84fff841-dadf-4761-b2b6-fec7674fde1c" />| <img src="docs/screenshots/profile.png" width="220"> |
 
 ## Features
 - Onboarding flow: language, gender, goal, focus area, and user info
