@@ -1,6 +1,6 @@
-# DigitalTrainer
+# Fitness Tracker App (DigitalTrainer)
 
-DigitalTrainer is a Kotlin + Jetpack Compose Android app focused on workouts, nutrition, and reminders, with multi-language support and a demo map screen.
+DigitalTrainer is a Kotlin + Jetpack Compose Android app focused on workouts, nutrition, and reminders, with multi-language support and a demo map screen, submitted as a task for the CodeAlpha Internship.
 
 ## Screenshots
 Add your images under `docs/screenshots/` and update the paths if needed.
@@ -21,10 +21,10 @@ Add your images under `docs/screenshots/` and update the paths if needed.
 - Room for local database storage (workouts, exercises, nutrition data)
 - DataStore for preferences (theme and language)
 
-## Project notes
-- Workout and localized nutrition features are implemented in the app.
-- Built by a team of 5 members as a mobile app project.
-- Taught by Mr. Sidrak.
+## CodeAlpha Internship Submission
+- **Task**: Task 2 - Fitness Tracker App
+- **Purpose**: Developed and submitted as part of the Mobile App Development Internship at CodeAlpha.
+- **Scope**: Features include workout categories, detailed exercise instructions, localized nutrition guidelines, and persistent meal reminder notifications using Room and AlarmManager.
 
 ## Tech stack
 - Kotlin, Jetpack Compose, Material 3
