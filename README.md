@@ -51,8 +51,5 @@ DigitalTrainer is a Kotlin + Jetpack Compose Android app focused on workouts, nu
 - Location (GPS): Not implemented yet; planned for a future live map feature.
 - Google Map: Demo-only static map image (no live GPS or maps SDK).
 - Shared preferences: Theme preference stored using SharedPreferences.
-- Files: Not used directly; assets are bundled in `res/`.
 - SQLite: Accessed via Room (local database for workouts, exercises, nutrition data).
-- Content provider: Not implemented yet.
-- Web service (network communication): Not implemented yet (offline-first data).
 - Background and foreground services: Not used; reminders are scheduled with alarms/receivers.
